@@ -42,6 +42,7 @@ DL580
 | [MRL 營運規範](docs/MRL_OPERATIONS.md) | 正式信箱、uptime 監控／status page、DL580 備援與災難復原 |
 | [MRL 系統狀態核對](docs/MRL_SYSTEM_STATUS_2026-10-18.md) | GitHub、CI、部署、營運與待驗證項目的證據化盤點 |
 | [MRL 系統狀態核對 2026-10-21](docs/MRL_SYSTEM_STATUS_2026-10-21.md) | 本體入典(31 粒子)、入庫批次 `ingest/2026-10-21`、Notion／安全待辦之全系統復盤 |
+| [MRL 系統狀態核對 2026-12-23](docs/MRL_SYSTEM_STATUS_2026-12-23.md) | 金流實況(第一筆付款、銀行已綁、4 個 webhook 端點)、根源帳本未落帳、Club／Destiny 待歸位、風險與分工 |
 | [Cloudflare 連線設定](docs/MRL_CLOUDFLARE_SETUP.md) | API Token 政策與 OpenAI 網域驗證流程 |
 | [隱私權政策（草案）](docs/legal/PRIVACY_POLICY.md) | 對外服務的隱私權政策草案，待法律審閱 |
 | [服務條款（草案）](docs/legal/TERMS_OF_SERVICE.md) | 對外服務的使用條款草案，待法律審閱 |

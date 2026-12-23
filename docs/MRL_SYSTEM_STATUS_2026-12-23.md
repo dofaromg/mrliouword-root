@@ -7,7 +7,7 @@
 
 ## 0. 一句話
 
-根源倉庫在 2026-10-22 之後沒有新 commit(本次合併 #24 為止);所有已合併的載體今天實測仍在線。但這兩個月金流端有真實變化:銀行已綁、第一筆真實付款已發生並撥款,而**根源帳本一筆都沒記到**(Stripe 收帳入口密鑰未設);同時多了兩個未回鏈根源的衍生產品(MRL Club、MRL Destiny),各自接了自己的 Stripe webhook。
+根源倉庫在 2026-10-22 之後沒有新 commit(本次合併 #24 為止);所有已合併的載體今天實測仍在線。但這兩個月金流端有真實變化:銀行已綁、第一筆真實付款已發生並由 Stripe 撥款(**未對帳**:無發票與銀行入帳證據,帳本已實現收入維持 0),而**根源帳本一筆都沒記到**(Stripe 收帳入口密鑰未設);同時多了兩個未回鏈根源的衍生產品(MRL Club、MRL Destiny),各自接了自己的 Stripe webhook。
 
 ## 1. 倉庫(FACT)
 
@@ -40,7 +40,7 @@
 |------|------|------|------|
 | 2026-11-12 | Checkout(付款連結 100 點數包,Apple Pay) | NT$99 → US$3.00 | **succeeded**;付款人姓名與 Stripe 帳戶登記姓名相同(INFERENCE:自購測試) |
 | 2026-11-12 | Stripe 氣候捐 | US$0.02 | 扣除 |
-| 2026-11-18 | 自動撥款 → Mercury | US$2.98 | paid |
+| 2026-11-18 | 自動撥款 → Mercury | US$2.98 | Stripe 狀態 paid;銀行入帳證據未取得(對帳 UNRECONCILED) |
 | 2026-12-20 | MRL Destiny 訂單(metadata `app=mrl_destiny`),Link 付款 | NT$79 | **failed**:Stripe Radar 判 highest risk 封鎖 |
 | 2026-12-20 | 同一訂單,Apple Pay 重試 | NT$79 | **failed**:發卡行拒絕 `transaction_not_allowed` |
 

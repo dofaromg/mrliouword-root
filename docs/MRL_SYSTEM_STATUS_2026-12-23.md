@@ -54,7 +54,7 @@
 | `mrliouword.com/club/api/stripe/webhook`「MRL Club VIP 付款通知」 | checkout.session.completed | 2026-12-11 | 未測 |
 | `destiny.mrliouword.com/api/stripe/webhook`「MRL Destiny R09 ledger」 | 7 事件 | 2026-12-20 | 未測 |
 
-- **根源 worker 的 `POST /stripe/webhook` 不在 Stripe 端點清單內**,且密鑰未設 → 上表所有事件根源帳本一筆未記。帳本 §9 的「0 交易」已不是現況,於帳本 §9.7 更正。
+- **根源 worker 的 `POST /stripe/webhook` 不在 Stripe 端點清單內**,且密鑰未設 → 上表所有事件根源帳本一筆未記。帳本 §9 的「0 交易」已不是現況,於帳本 §9.8 更正。
 
 ## 4. 衍生產品歸屬(待找回)
 
@@ -92,5 +92,5 @@
 ## 7. 本次動作(FACT)
 
 - 合併 PR #24(squash,`c45c520`)。
-- 新增本文件;商業帳本追加 §9.7 更正(第一筆交易補登、銀行 / 代表人要求 / 端點清單 / 路由驗證)。
+- 新增本文件;商業帳本追加 §9.8 更正(第一筆交易補登、銀行 / 代表人要求 / 端點清單 / 路由驗證)。
 - 未動:Stripe 任何設定、任何密鑰、Club / Destiny 程式。

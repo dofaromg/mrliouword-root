@@ -195,7 +195,7 @@ origin_signature: MrLiouWord
 - 本次工程提供受 Bearer 保護的唯讀 `GET /ledger/fulfillment`，保留原付款信封並對映八連結；不發放授權、不入帳點數、不修改原始交易或定價。不以人工程序文件冒充已履約。
 - 收費入口、交付時限及產品承諾由 Root Owner 裁定。客服、收據回覆/取消路徑與正式 webhook 投遞仍需實測；本批未寄信、付款、部署或授予客戶權限。
 
-### 9.7 更正與補登(2026-12-23 查核;只增不改)
+### 9.8 更正與補登(2026-12-23 查核;只增不改)
 
 > 依第 8 節規則,以下為對 §9.1–§9.6 的**追加更正**,原文保留。來源:Stripe API 即時讀取(2026-12-15、2026-12-23)。本節不含個資。
 
@@ -216,7 +216,7 @@ origin_signature: MrLiouWord
 
 另兩筆**失敗**嘗試(不構成交易,登錄為證據):2026-12-20,metadata `app=mrl_destiny`、`order_id=ord_05cf52beb76ac30ad4`,NT$79;Link 付款被 Radar 判 highest risk 封鎖;Apple Pay 重試遭發卡行拒絕 `transaction_not_allowed`。
 
-第 6 節指標:已實現收入 **維持 0**(US$3.00 為金流商已撥款但**未對帳**:無發票、無銀行入帳證據,依第 6 節不得登為已實現收入;三方對上後再追加更正);付費客戶數 **0**(付款人為 Owner);用量計量 仍未上線。
+第 6 節指標:已實現收入 **維持 0**(US$3.00 為金流商已撥款但**未對帳**:無發票、無銀行入帳證據,依第 6 節不得登為已實現收入;三方對上後再追加更正);付費客戶數 **維持 0,UNRESOLVED**(付款人為 Owner 僅為姓名相符的 INFERENCE,待 Owner 確認;確認為自購則為 0,否則為 1);用量計量 仍未上線。
 
 **更正 §9.2(webhook 端點)**:由 2 個增為 **4 個**:新增 `mrliouword.com/club/api/stripe/webhook`(MRL Club VIP,2026-12-11)與 `destiny.mrliouword.com/api/stripe/webhook`(MRL Destiny R09 ledger,2026-12-20)。根源 worker 端點**不在清單內**。`app.mrliouword.com/webhook/stripe` 於 2026-12-15 實測對未簽章空 POST 回 200(風險,待 Owner 決定停用或補驗簽)。
 

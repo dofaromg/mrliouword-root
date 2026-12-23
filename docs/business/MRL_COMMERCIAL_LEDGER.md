@@ -194,3 +194,34 @@ origin_signature: MrLiouWord
 - 本批未取得任何商品的客戶授權、點數入帳、服務使用或客服實收回執；不推論其他系統無實作。[人工履約程序與逐產品判定](MRL_MANUAL_FULFILLMENT.md)列出可操作的查帳步驟、Owner 映射 gate、真正 runtime 開通證據及各方案驗收要求。BYOH 歷史工程證據保留，不能代替特定客戶節點驗收。
 - 本次工程提供受 Bearer 保護的唯讀 `GET /ledger/fulfillment`，保留原付款信封並對映八連結；不發放授權、不入帳點數、不修改原始交易或定價。不以人工程序文件冒充已履約。
 - 收費入口、交付時限及產品承諾由 Root Owner 裁定。客服、收據回覆/取消路徑與正式 webhook 投遞仍需實測；本批未寄信、付款、部署或授予客戶權限。
+
+### 9.8 更正與補登(2026-12-23 查核;只增不改)
+
+> 依第 8 節規則,以下為對 §9.1–§9.6 的**追加更正**,原文保留。來源:Stripe API 即時讀取(2026-12-15、2026-12-23)。本節不含個資。
+
+**更正 §9.1(帳戶)**:代表人美國地址的逾期要求已清除,`requirements` 為空;已綁撥款銀行(美國 USD 帳戶,Mercury,預設);撥款排程 manual → **daily**;Treasury 財務帳戶 pending → open。
+
+**更正 §9.2(交易)**:「0 交易」已非現況。第一筆成功付款補登如下。**定性:證據補登,不是第 4 節的正式交易登錄**(第 8 節「當下即登錄、不事後補記」仍有效;本筆由 Stripe API 查核取得,非經 `/stripe/webhook` 落帳,根源收帳入口密鑰至今未設;待 webhook 落帳或 Owner 核定後才轉正式登錄):
+
+| 欄位 | 值 |
+|------|----|
+| Order_ID | `cs_live_a0Oj1Dzvo2xViiI9xQJlGMUWLpkBGyxfXPoF2PTSO53ypkVYBjAxc2AVQM` |
+| Payment_ID | `pi_3UaxLFCpDvQ01vef0MnEMf6Q`(charge `ch_3UaxLFCpDvQ01vef0zWhNHkD`) |
+| Customer_ID | 無 Stripe customer 物件(guest checkout);付款人姓名與帳戶登記姓名相同 → INFERENCE:Owner 自購測試 |
+| 商品 | 100 點數包,Payment Link `plink_1TY1OuCpDvQ01vef8pi0g2MB`(舊連結),price `price_1TWs0dCpDvQ01vef9mp6nzLg` |
+| 金額 | NT$99;結算 US$3.00(匯率 0.0303419);Stripe 氣候捐 US$0.02;撥款 `po_1UdJ69CpDvQ01vefbroXmJYc` US$2.98,2026-11-18 paid |
+| 日期 | 付款 2026-11-12(UTC) |
+| 狀態 | 金流商狀態 paid;**對帳 UNRECONCILED**(第 6 節三方對帳:金流商對帳單 ✓、發票 ✗ 未開立、銀行入帳 ✗ 未取得 Mercury 入帳證據;Stripe payout `paid` 不等於銀行收據);**履約 UNVERIFIED**(依 `MRL_MANUAL_FULFILLMENT.md`;自購測試是否需開通由 Owner 判定) |
+| 證據 | Stripe 收據 URL 存於 Stripe;balance transaction `txn_3UaxLFCpDvQ01vef0zR1q3zc` |
+
+另兩筆**失敗**嘗試(不構成交易,登錄為證據):2026-12-20,metadata `app=mrl_destiny`、`order_id=ord_05cf52beb76ac30ad4`,NT$79;Link 付款被 Radar 判 highest risk 封鎖;Apple Pay 重試遭發卡行拒絕 `transaction_not_allowed`。
+
+第 6 節指標:已實現收入 **維持 0**(US$3.00 為金流商已撥款但**未對帳**:無發票、無銀行入帳證據,依第 6 節不得登為已實現收入;三方對上後再追加更正);付費客戶數 **維持 0,UNRESOLVED**(付款人為 Owner 僅為姓名相符的 INFERENCE,待 Owner 確認;確認為自購則為 0,否則為 1);用量計量 仍未上線。
+
+**更正 §9.2(webhook 端點)**:由 2 個增為 **4 個**:新增 `mrliouword.com/club/api/stripe/webhook`(MRL Club VIP,2026-12-11)與 `destiny.mrliouword.com/api/stripe/webhook`(MRL Destiny R09 ledger,2026-12-20)。根源 worker 端點**不在清單內**。`app.mrliouword.com/webhook/stripe` 於 2026-12-15 實測對未簽章空 POST 回 200(風險,待 Owner 決定停用或補驗簽)。
+
+**更正 §9.6(路由前提)**:UNRESOLVED → **已驗證**:2026-10-22 main 部署後 `mrliouword.com/pricing`、`www.…/pricing`、`/pricing.json` 皆 200,首頁未受影響。
+
+**新增待歸位產品**:MRL Club、MRL Destiny(涵蘭教會館)兩個衍生產品不在根源倉庫、倉庫地圖、法典與定價目錄;來源待找回(見 `docs/MRL_SYSTEM_STATUS_2026-12-23.md` §4)。
+
+**本次合併**:PR #24(`c45c520`)— 付款判定修正、首筆證據不覆寫、`GET /ledger/fulfillment` 核對頁、人工履約程序。

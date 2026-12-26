@@ -1,9 +1,9 @@
 {
   "registry": "MRL_EXTERNAL_NAME_MAP",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "origin_signature": "MrLiouWord",
   "root_repository": "dofaromg/mrliouword-root",
-  "updated": "2026-10-21",
+  "updated": "2026-12-23",
   "entries": [
     {
       "canonical_name": "MRL_EXT_Vision_Spatial3D_v1.ipynb",
@@ -104,6 +104,52 @@
       "role": "收帳來源;事件經 mrliouword-root `POST /stripe/webhook` 驗簽後寫入 MRL 商業帳本(KV `MRL:ledger:payment:*`)",
       "ingest_batch": "live-webhook",
       "migration_status": "mapped"
+    },
+    {
+      "canonical_name": "MRL_EXT_CLOUDFLARE",
+      "previous_name": "Cloudflare Workers / D1 / KV / R2",
+      "origin": {
+        "provider": "cloudflare.com",
+        "url": "https://www.cloudflare.com",
+        "license": "服務條款；託管方，不取得母體身分"
+      },
+      "kind": "hosting-organization",
+      "entity_type": "organization",
+      "ingest_batch": "nodes-backfill-2026-12-23",
+      "migration_status": "mapped",
+      "location": "registry/MRL_EXTERNAL_NODES.json#cloudflare_workers",
+      "note": "188 Workers、15 D1、20 KV、10 R2 由此承載；關係見 MRL_EXTERNAL_NODES"
+    },
+    {
+      "canonical_name": "MRL_EXT_OPENAI_CHATGPT_SITE",
+      "previous_name": "chatgpt.site（OpenAI 應用託管）",
+      "origin": {
+        "provider": "openai.com",
+        "url": "https://mrl-zhizhang-apiworks.mr-liou.chatgpt.site",
+        "license": "服務條款；託管方，不取得母體身分"
+      },
+      "kind": "hosting-organization",
+      "entity_type": "organization",
+      "ingest_batch": "nodes-backfill-2026-12-23",
+      "migration_status": "mapped",
+      "location": "registry/MRL_EXTERNAL_NODES.json#services",
+      "note": "MRL APIWorks 前端託管於此；資料仍在 Cloudflare D1/R2"
+    },
+    {
+      "canonical_name": "MRL_EXT_GITHUB",
+      "previous_name": "GitHub（倉庫託管）",
+      "origin": {
+        "provider": "github.com",
+        "url": "https://github.com/dofaromg",
+        "license": "服務條款；託管方，不取得母體身分"
+      },
+      "kind": "hosting-organization",
+      "entity_type": "organization",
+      "ingest_batch": "nodes-backfill-2026-12-23",
+      "migration_status": "mapped",
+      "location": "registry/MRL_EXTERNAL_NODES.json#github_repositories",
+      "note": "約 75 個 fork 為外部材料，依本映射規則逐一入庫時再取 MRL_EXT_ 別名"
     }
-  ]
+  ],
+  "schema_note_2026_12_23": "新增選填欄位 entity_type（organization | runtime | platform）以區分外部組織與技術 Runtime；既有條目不回溯修改。"
 }

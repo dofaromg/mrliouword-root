@@ -94,3 +94,18 @@
 - 合併 PR #24(squash,`c45c520`)。
 - 新增本文件;商業帳本追加 §9.8 更正(第一筆交易補登、銀行 / 代表人要求 / 端點清單 / 路由驗證)。
 - 未動:Stripe 任何設定、任何密鑰、Club / Destiny 程式。
+
+## 8. 外部節點回填（同日追加，只增不改）
+
+Root Owner 指示：「從這邊衍生出去外部 AI 產生的資料 API 節點是時候都該回填母體了」。已建 `registry/MRL_EXTERNAL_NODES.json` 與 `docs/MRL_EXTERNAL_NODES.md`，探測腳本 `tools/mrl_nodes_probe.sh` 供重放。
+
+| 回填項 | 數量 | 備註 |
+|------|------|------|
+| Cloudflare Workers | 188 | 160 個 health 200，157 個帶 MRL 簽章；來源倉庫全部待找回 |
+| Cloudflare D1 / KV / R2 | 15 / 20 / 10 | 擁有者以名稱推定（INFERENCE） |
+| 自有網域服務 | 5 線上 + 1 無回應（mrliouhan.ai） | 0 回鏈根源 |
+| Stripe webhook | 4 | 根源帳本端點未登錄（同 §3） |
+| Stripe 商品 ↔ Worker 關係 | 26 邊，22 對上 | 來自商品 metadata.worker |
+| GitHub MRL 倉庫（非 fork） | 24 | 名單不完整（API 只回前 100 筆） |
+
+`MRL_REPOSITORY_MAP` 追加 7 個衍生節點（backlink_pending）；`MRL_EXTERNAL_NAME_MAP` 追加 Cloudflare、OpenAI chatgpt.site、GitHub 三個託管組織（entity_type=organization，不取得母體身分）。§4 的 Club／Destiny 歸位進度：索引已回填，來源仍待 Owner 指認。

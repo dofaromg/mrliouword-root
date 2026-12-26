@@ -6,8 +6,8 @@
 set -u
 n="$1"; sub="${2:-z814241}"; base="https://$n.$sub.workers.dev"
 tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT
-h=$(curl -sS -o "$tmp" -w "%{http_code}" --max-time 12 "$base/health" 2>/dev/null || echo ERR)
-r=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 12 "$base/" 2>/dev/null || echo ERR)
+h=$(curl -sS -o "$tmp" -w "%{http_code}" --max-time 12 "$base/health" 2>/dev/null) || h=ERR
+r=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 12 "$base/" 2>/dev/null) || r=ERR
 sig=$(grep -o -m1 'MrLiouWord\|origin_signature\|mrl_asset' "$tmp" 2>/dev/null | head -1)
 svc=$(python3 -I -c 'import json,sys
 try:

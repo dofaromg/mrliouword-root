@@ -101,11 +101,11 @@ Root Owner 指示：「從這邊衍生出去外部 AI 產生的資料 API 節點
 
 | 回填項 | 數量 | 備註 |
 |------|------|------|
-| Cloudflare Workers | 188 | 160 個 health 200，157 個帶 MRL 簽章；來源倉庫全部待找回 |
+| Cloudflare Workers | 188 | 160 個 health 200，157 個帶 MRL 簽章（154 個兩者皆是）；來源倉庫除根源 worker 外待找回 |
 | Cloudflare D1 / KV / R2 | 15 / 20 / 10 | 擁有者以名稱推定（INFERENCE） |
 | 自有網域服務 | 5 線上 + 1 無回應（mrliouhan.ai） | 0 回鏈根源 |
 | Stripe webhook | 4 | 根源帳本端點未登錄（同 §3） |
-| Stripe 商品 ↔ Worker 關係 | 26 邊，22 對上 | 來自商品 metadata.worker |
-| GitHub MRL 倉庫（非 fork） | 24 | 名單不完整（API 只回前 100 筆） |
+| Stripe 商品 ↔ Worker 關係 | 26 邊，22 對上 | 來自商品 metadata.worker 與 Worker 名稱對應，全部 INFERENCE，非已確認關係 |
+| GitHub MRL 倉庫（非 fork） | 23 | 另登錄 1 個同名 fork；名單不完整（API 只回前 100 筆） |
 
-`MRL_REPOSITORY_MAP` 追加 7 個衍生節點（backlink_pending）；`MRL_EXTERNAL_NAME_MAP` 追加 Cloudflare、OpenAI chatgpt.site、GitHub 三個託管組織（entity_type=organization，不取得母體身分）。§4 的 Club／Destiny 歸位進度：索引已回填，來源仍待 Owner 指認。
+`MRL_REPOSITORY_MAP` 追加 7 個衍生節點（6 個 backlink_pending；`dofaromg/MRL_AI_SYSTEM` 為 relationship_undefined，主從關係待 Owner 定義）；`MRL_EXTERNAL_NAME_MAP` 追加 Cloudflare、OpenAI chatgpt.site、GitHub 三個託管組織（entity_type=organization，不取得母體身分）。§4 的 Club／Destiny 歸位進度：索引已回填，來源仍待 Owner 指認。

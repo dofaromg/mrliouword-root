@@ -35,14 +35,16 @@
     "stripe_prices_active": 61,
     "stripe_product_worker_edges": 26,
     "edges_matched": 22,
-    "github_repos_observed_non_fork_mrl": 24,
+    "github_repos_observed_non_fork_mrl": 23,
     "github_forks_observed": "約 75（外部材料，未逐一登錄；見 MRL_EXTERNAL_NAME_MAP 規則）",
     "backlinked_to_root": {
       "workers": 1,
       "stores": 1,
       "services": 0,
       "repos": 1
-    }
+    },
+    "workers_with_mrl_signature_and_health_200": 154,
+    "workers_source_repo_pending": 187
   },
   "services": [
     {
@@ -273,7 +275,8 @@
       "declared_worker": "shengai_ISP",
       "matched_cf_worker": "shengai-isp",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3DIqJTM3PSi9",
@@ -281,7 +284,8 @@
       "declared_worker": "kiosk_agent",
       "matched_cf_worker": "kiosk-agent",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3DIqJTM3PSi9",
@@ -289,7 +293,8 @@
       "declared_worker": "kiosk_api",
       "matched_cf_worker": "kiosk-api",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": false
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3D971bDx0dUC",
@@ -297,7 +302,8 @@
       "declared_worker": "CareOS_kit",
       "matched_cf_worker": "mrl-care-kit",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3D971bDx0dUC",
@@ -305,7 +311,8 @@
       "declared_worker": "CareOS_proxy",
       "matched_cf_worker": "careos-proxy",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": false
+      "matched_worker_live": false,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3D0W3rNOFQDN",
@@ -313,7 +320,8 @@
       "declared_worker": "synapse_bridge",
       "matched_cf_worker": "particle-synapse",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3C7sYVegSwr6",
@@ -329,7 +337,8 @@
       "declared_worker": "snapshot_engine",
       "matched_cf_worker": "particle-snapshot",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3CsjZwictodJ",
@@ -337,7 +346,8 @@
       "declared_worker": "snapshot_export",
       "matched_cf_worker": "particle-snapshot-export",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3CLgW8B1Ol01",
@@ -345,7 +355,8 @@
       "declared_worker": "FLPKG_distributor",
       "matched_cf_worker": "mrl-flpkg-distributor",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3Cr1gHm4L1fP",
@@ -353,7 +364,8 @@
       "declared_worker": "particle_memory",
       "matched_cf_worker": "particle-memory",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3Cr1gHm4L1fP",
@@ -361,7 +373,8 @@
       "declared_worker": "AI_memory",
       "matched_cf_worker": "mrliouword-ai-memory",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3C41KU88QpEv",
@@ -369,7 +382,8 @@
       "declared_worker": "FlowAgent_api",
       "matched_cf_worker": "particle-flowagent-api",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3C41KU88QpEv",
@@ -377,7 +391,8 @@
       "declared_worker": "forge_gateway",
       "matched_cf_worker": "mrl-forge-gateway",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3CFFbWrjUI1w",
@@ -385,7 +400,8 @@
       "declared_worker": "social_content",
       "matched_cf_worker": "mrl-social-content-gen",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3BUhbx50rYnk",
@@ -393,7 +409,8 @@
       "declared_worker": "simhash64_engine",
       "matched_cf_worker": "particle-simhash",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3BiE6TzadWnT",
@@ -401,7 +418,8 @@
       "declared_worker": "flowmap_core",
       "matched_cf_worker": "particle-flowmap",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3BiE6TzadWnT",
@@ -409,7 +427,8 @@
       "declared_worker": "flowmap_html",
       "matched_cf_worker": "particle-flowmap-html",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3BiE6TzadWnT",
@@ -417,7 +436,8 @@
       "declared_worker": "flowmap_svg",
       "matched_cf_worker": "particle-flowmap-svg",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3BYVMOF2sPsd",
@@ -441,7 +461,8 @@
       "declared_worker": "persona_emulator",
       "matched_cf_worker": "particle-persona-emulator",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3AYvqdHc3GJp",
@@ -457,7 +478,8 @@
       "declared_worker": "deep_research",
       "matched_cf_worker": "particle-deepresearch",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3AWv8iox5JB9",
@@ -465,7 +487,8 @@
       "declared_worker": "silly_api",
       "matched_cf_worker": "mrl-silly-api",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     },
     {
       "stripe_product": "prod_Us3AWv8iox5JB9",
@@ -473,7 +496,8 @@
       "declared_worker": "AI_gateway",
       "matched_cf_worker": "mrliouword-ai-gateway",
       "match_evidence": "INFERENCE(名稱對應)",
-      "matched_worker_live": true
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
     }
   ],
   "github_repositories": [
@@ -4512,7 +4536,7 @@
         "mrl_signature_in_health": true
       },
       "status": "已對上原始檔",
-      "source_repo": "待找回",
+      "source_repo": "dofaromg/mrliouword-root（wrangler.toml name=mrliouword-root；FACT）",
       "backlink_to_root": true,
       "evidence_level": "FACT(探測)"
     },
@@ -4634,10 +4658,16 @@
   "unresolved": [
     "mrliouhan.ai 無回應（路由規格之官方後端）",
     "Club / Destiny / APIWorks / App 的程式來源倉庫，皆待 Owner 指認",
-    "188 個 Workers 的 source_repo 全部待找回；可由 Workers Builds 設定或 wrangler 專案回填",
+    "187 個 Workers 的 source_repo 待找回（根源 worker mrliouword-root 已對上本倉庫 wrangler.toml）；可由 Workers Builds 設定或 wrangler 專案回填",
     "Stripe 粒子服務商品 metadata.files 指向之原始檔（*.py/*.docx/*.zip）位置待找回",
     "4 個隨機命名 Worker（lively-tree-6051、delicate-snow-42bb、summer-art-4940、unicorn-main）用途待辨識",
     "D1 mrliouword-db（13.9 MB，最大）之擁有者待找回"
   ],
-  "webhook_id_note": "Stripe webhook 端點以短參照（WH-*）登錄；原始端點 ID 與帳戶 ID 留在 Stripe 後台，不入公開倉庫。"
+  "webhook_id_note": "Stripe webhook 端點以短參照（WH-*）登錄；原始端點 ID 與帳戶 ID 留在 Stripe 後台，不入公開倉庫。",
+  "revisions": [
+    {
+      "date": "2026-12-26",
+      "note": "依 PR #26 審查更正：根源 worker source_repo 對上本倉庫；商品↔Worker 邊的 live 旗標改由探測推導（kiosk-api→true）；非 fork 倉庫數 24→23；新增簽章且 health 200 之交集 154。只增不改：原探測值未動。"
+    }
+  ]
 }

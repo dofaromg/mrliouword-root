@@ -15,7 +15,7 @@ Root Owner 指示：所有資料檔案最後都要上傳銜接 Dropbox 雲母體
 | 根目錄 | `/MRL_Mother_Anatomy/MRL_ROOT_BACKUP/` |
 | 權威鏡像 | `2026-12-26_main_3014956/`（逐檔，目錄結構與倉庫一致） |
 | 倉庫提交 | `3014956`（main，2026-12-26） |
-| 追蹤檔案數 | 99（不含 `examples/`） |
+| 追蹤檔案數 | 99（提交共 101 個追蹤檔，其中 `examples/` 2 檔未納入，見 §5） |
 | 總位元組 | 616,628 |
 | 逐檔驗證 | 99／99 通過（98 檔直接比對；`registry/MRL_EXTERNAL_NODES.json` 以 6 段位元組切片比對） |
 | 舊基底 | `2026-12-26_4ddab6f/`（26 檔 + `revisions_b16c09d/`），保留不刪 |
@@ -44,8 +44,8 @@ Root Owner 指示：所有資料檔案最後都要上傳銜接 Dropbox 雲母體
 ```bash
 cat MRL_EXTERNAL_NODES.json.part1of6 MRL_EXTERNAL_NODES.json.part2of6 \
     MRL_EXTERNAL_NODES.json.part3of6 MRL_EXTERNAL_NODES.json.part4of6 \
-    MRL_EXTERNAL_NODES.json.part5of6 MRL_EXTERNAL_NODES.json.part6of6 > MRL_EXTERNAL_NODES.json
-sha256sum MRL_EXTERNAL_NODES.json
+    MRL_EXTERNAL_NODES.json.part5of6 MRL_EXTERNAL_NODES.json.part6of6 > ../MRL_EXTERNAL_NODES.json
+sha256sum ../MRL_EXTERNAL_NODES.json   # 還原到 registry/MRL_EXTERNAL_NODES.json，與重放腳本路徑一致
 # 期望：947e9861332076b79afb95ba496a8b5492ec3416c32017babc46ea144e4b140b  (151860 bytes)
 ```
 
@@ -157,7 +157,7 @@ sha256sum MRL_EXTERNAL_NODES.json
 
 ## 5. 排除與未完成
 
-- `examples/`（約 19 MB Jupyter 筆記本）未納入本次鏡像；屬示範材料，非本體亦非帳本，列為下一排程（需非文字上傳通道）。
+- `examples/`（2 個追蹤檔，約 19 MB Jupyter 筆記本）未納入本次鏡像；屬示範材料，非本體亦非帳本，列為下一排程（需非文字上傳通道）。
 - `snapshot/` 下的 base64 tar 快照僅 p1、p2 通過驗證，其餘片段未上傳；逐檔鏡像已完整覆蓋，快照屬冗餘包裝，不再補齊。
 - Dropbox 鏡像為靜態快照，不會隨 main 自動更新；每次合併後需重跑本流程並追加新目錄（命名規則 `YYYY-MM-DD_main_<sha7>`）。
 
@@ -165,3 +165,7 @@ sha256sum MRL_EXTERNAL_NODES.json
 
 - FACT：上述每檔 size 與 content_hash 皆由 Dropbox API 回傳並與本機比對。
 - 本紀錄不含任何個資、帳戶 ID、金鑰或私有來源路徑。
+
+## 7. 修訂
+
+- 2026-12-26 r2：依 PR #27 審查更正重組命令輸出路徑（還原至 `registry/`），並明示 101 個追蹤檔中 `examples/` 2 檔未納入。Dropbox `VERIFICATION/` 另存 ERRATA。

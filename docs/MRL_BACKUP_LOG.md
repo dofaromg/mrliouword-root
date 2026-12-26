@@ -169,3 +169,6 @@ sha256sum ../MRL_EXTERNAL_NODES.json   # 還原到 registry/MRL_EXTERNAL_NODES.j
 ## 7. 修訂
 
 - 2026-12-26 r2：依 PR #27 審查更正重組命令輸出路徑（還原至 `registry/`），並明示 101 個追蹤檔中 `examples/` 2 檔未納入。Dropbox `VERIFICATION/` 另存 ERRATA。
+- 2026-12-26 r3（排程自檢 11:35Z）：`examples/` 2 檔仍未鏡像。位元組上傳通道（put_file）重試一次仍回 -32021（host 未宣告檔案上傳能力）；兩檔以 base64 圖片為主體，文字通道逐字轉寫在本 session 曾驗證失敗，故不以文字切片硬上。Dropbox 已建 `2026-12-26_main_3014956/examples/` 與 `PENDING_UPLOAD.md`（含下列 sha256 供上傳後比對）。狀態：待上傳（FACT），非不存在。可行通道：Owner 本機直接上傳至該目錄，或由具檔案上傳能力的 session 執行 put_file。
+  - `examples/MRL_EXT_QC_InputStructure_v1.ipynb` 155590 B sha256 `41344d42b607ba0a6e203c33dfe348a286d0eb68755eceba0c4795186ac30cb5`
+  - `examples/MRL_EXT_Vision_Spatial3D_v1.ipynb` 19318243 B sha256 `695c2e0d28fe89e1ce42b2e91c793381b5348038c4e2f5996588fdd9497c7520`

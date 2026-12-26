@@ -1,0 +1,4673 @@
+{
+  "registry": "MRL_EXTERNAL_NODES",
+  "version": "1.0.0",
+  "origin_signature": "MrLiouWord",
+  "mrl_asset": true,
+  "namespace": "MRL",
+  "root_repository": "dofaromg/mrliouword-root",
+  "generated": "2026-12-23",
+  "method": "六步分類：發現（API/探測）→ 辨識（kind）→ 尋親（likely_owner / edges）→ 標籤（mrl_identity，原名保留於 original_name）→ 連結（edges / webhooks / products）→ 驗證（probe）。只增不改；看不到的標『待找回』，不標『不存在』。",
+  "environment": "雲端沙盒探測（非 DL580 實機）；Cloudflare 帳號（ID 不入公開倉庫）；Stripe 帳戶 Mrliouword, LLC（livemode；帳戶 ID 不入公開倉庫）；GitHub list_repos 回傳不完整（前 100 筆）。",
+  "principle": "外部材料／託管（Cloudflare、OpenAI chatgpt.site、Stripe、GitHub）只承載，不取得母體身分；每個節點保留原名與來源，加上 MRL 身分標籤與關係。",
+  "summary": {
+    "cloudflare_workers_total": 188,
+    "workers_health_200": 160,
+    "workers_with_mrl_signature": 157,
+    "workers_by_family": {
+      "auto-generated-name": 3,
+      "flow-named": 4,
+      "mrl-named": 61,
+      "other-named": 7,
+      "particle-tools": 108,
+      "root": 1,
+      "solution-vertical": 4
+    },
+    "cloudflare_data_stores": {
+      "D1": 15,
+      "KV": 20,
+      "R2": 10
+    },
+    "live_services_custom_domain": 5,
+    "services_unreachable": 1,
+    "stripe_webhook_endpoints": 4,
+    "root_ledger_endpoint_registered": false,
+    "stripe_products_active": 66,
+    "stripe_prices_active": 61,
+    "stripe_product_worker_edges": 26,
+    "edges_matched": 22,
+    "github_repos_observed_non_fork_mrl": 23,
+    "github_forks_observed": "約 75（外部材料，未逐一登錄；見 MRL_EXTERNAL_NAME_MAP 規則）",
+    "backlinked_to_root": {
+      "workers": 1,
+      "stores": 1,
+      "services": 0,
+      "repos": 1
+    },
+    "workers_with_mrl_signature_and_health_200": 154,
+    "workers_source_repo_pending": 187
+  },
+  "services": [
+    {
+      "original_name": "MRL_Club",
+      "mrl_identity": "MRL_NODE_SERVICE",
+      "url": "https://mrliouword.com/club",
+      "health": "https://mrliouword.com/club/api/health",
+      "probe": {
+        "date": "2026-12-23",
+        "http": 200,
+        "service": "MRL_Club",
+        "version": "3.10.0",
+        "build": "bdc452b54c",
+        "storage": "sqlite",
+        "payment": "stripe_live",
+        "webhook": true,
+        "users": 43
+      },
+      "hosting": "自架（port 7960，經 Cloudflare 代理；非 Workers）",
+      "cloudflare_worker_candidate": "mrl-club-ai（名稱相近，INFERENCE）",
+      "stripe_webhook": "WH-CLUB-2026-12-11",
+      "stripe_products": "待找回（Stripe 無 app=mrl_club 標記商品；推定動態 price_data）",
+      "source_repo": "待找回",
+      "in_root_pricing_catalog": false,
+      "backlink_to_root": false,
+      "status": "線上，歸位待找回來源"
+    },
+    {
+      "original_name": "MRL_Destiny_Gateway（對外品牌：涵蘭教會館 Hanlan）",
+      "mrl_identity": "MRL_NODE_SERVICE",
+      "url": "https://destiny.mrliouword.com",
+      "health": "https://destiny.mrliouword.com/api/health",
+      "probe": {
+        "date": "2026-12-23",
+        "http": 200,
+        "service": "MRL_Destiny_Gateway",
+        "version_tag": "R14G+…+M79（多代號串）",
+        "mode": "live",
+        "events": 271647
+      },
+      "hosting": "自架（經 Cloudflare 代理；非 Workers）",
+      "stripe_webhook": "WH-DESTINY-2026-12-20",
+      "stripe_products": [
+        "prod_VqK8UFmNa93c40 (destiny_points_30 NT$79)",
+        "prod_VqK821WBRdC9bE (destiny_points_100 NT$199)",
+        "prod_VqK8XmDi9Rde8D (destiny_points_250 NT$399)",
+        "prod_VqK8DUPRDko4cS (destiny_report_99 NT$99)",
+        "prod_VqK84rcVZ6IZW9 (destiny_monthly_199 NT$199/月)"
+      ],
+      "stripe_payment_links": "無（server checkout；根源 /pricing 目錄無法列出）",
+      "source_repo": "待找回",
+      "in_root_pricing_catalog": false,
+      "backlink_to_root": false,
+      "status": "線上，歸位待找回來源",
+      "note_claim": "品牌名與帳單名（MRLIOUWORD, LLC）不一致，12-20 兩筆付款失敗（Radar highest risk / 發卡行拒絕），見帳本 §9.8"
+    },
+    {
+      "original_name": "MrLiouWord App（app.mrliouword.com）",
+      "mrl_identity": "MRL_NODE_SERVICE",
+      "url": "https://app.mrliouword.com",
+      "health": "https://app.mrliouword.com/health",
+      "probe": {
+        "date": "2026-12-23",
+        "http": 200,
+        "version": "1.4.1",
+        "origin_signature": "MrLiouWord",
+        "fallback": "mrl-silly-api",
+        "models": "Workers AI 5 模型"
+      },
+      "hosting": "Cloudflare Workers（INFERENCE：候選 mrliouword-app / mrliouword-system）",
+      "stripe_webhook": "WH-APP-2026-03",
+      "security_observation": "2026-12-15 對未簽章空 POST 回 200（FACT）；停用或補驗簽待 Owner 決定",
+      "source_repo": "候選 dofaromg/mrliouword-system（待對上）",
+      "backlink_to_root": false,
+      "status": "線上，簽章已對上，來源待確認"
+    },
+    {
+      "original_name": "mrl-silly-api（api.mrliouword.com）",
+      "mrl_identity": "MRL_NODE_SERVICE",
+      "url": "https://api.mrliouword.com",
+      "health": "https://api.mrliouword.com/health",
+      "probe": {
+        "date": "2026-12-23",
+        "http": 200,
+        "service": "mrl-silly-api",
+        "version": "4.0",
+        "origin_signature": "MrLiouWord",
+        "endpoints": [
+          "/api/chat",
+          "/api/image",
+          "/task/submit",
+          "/billing/confirm",
+          "/result/full"
+        ]
+      },
+      "hosting": "Cloudflare Worker mrl-silly-api（名稱一致，FACT 程度高）",
+      "stripe_products": "metadata.worker=silly_api → prod_Us3AWv8iox5JB9（MRL AI 對話 API）",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "status": "線上，簽章已對上"
+    },
+    {
+      "original_name": "MRL APIWorks（智掌）",
+      "mrl_identity": "MRL_NODE_SERVICE",
+      "url": "https://mrl-zhizhang-apiworks.mr-liou.chatgpt.site",
+      "health": "https://mrl-zhizhang-apiworks.mr-liou.chatgpt.site/api/health",
+      "probe": {
+        "date": "2026-12-23",
+        "http": 200,
+        "database": "D1",
+        "filesystem": "R2",
+        "neural_route": "MRL_Neural_Route_v1.0.0",
+        "commerce": "PAYMENT_LINK_REGISTERED",
+        "webhook_secret_configured": true,
+        "origin_signature": "MrLiouWord",
+        "root_identity": "MRLiou"
+      },
+      "hosting": "OpenAI chatgpt.site（外部 AI 託管）＋ Cloudflare D1 mrl-apiworks-db / Worker mrl-apiworks（workers.dev 現回 404）",
+      "stripe_webhook": "WH-APIWORKS-2026-09",
+      "in_root_pricing_catalog": true,
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "status": "線上，簽章已對上，來源待找回"
+    },
+    {
+      "original_name": "mrliouhan.ai（官方後端，MRL_PLATFORM_ROUTING 所載）",
+      "mrl_identity": "MRL_NODE_SERVICE",
+      "url": "https://mrliouhan.ai",
+      "probe": {
+        "date": "2026-12-23",
+        "http": "無回應（連線失敗或空回應）"
+      },
+      "status": "待找回",
+      "note": "路由規格把它列為 Backend Base URL；今日探測無回應，不推定不存在"
+    }
+  ],
+  "stripe_webhook_endpoints": [
+    {
+      "id": "WH-APP-2026-03",
+      "url": "https://app.mrliouword.com/webhook/stripe",
+      "created": "2026-03",
+      "events": [
+        "checkout.session.completed"
+      ],
+      "api_version": "2026-02-25.clover",
+      "node": "MrLiouWord App",
+      "unsigned_post_test": "200（2026-12-15）→ 風險"
+    },
+    {
+      "id": "WH-APIWORKS-2026-09",
+      "url": "https://mrl-zhizhang-apiworks.mr-liou.chatgpt.site/api/webhooks/stripe",
+      "created": "2026-09",
+      "events": 7,
+      "api_version": "2026-07-29.dahlia",
+      "node": "MRL APIWorks",
+      "unsigned_post_test": "400（正確）"
+    },
+    {
+      "id": "WH-CLUB-2026-12-11",
+      "url": "https://mrliouword.com/club/api/stripe/webhook",
+      "created": "2026-12-11",
+      "events": [
+        "checkout.session.completed"
+      ],
+      "node": "MRL_Club",
+      "unsigned_post_test": "未測"
+    },
+    {
+      "id": "WH-DESTINY-2026-12-20",
+      "url": "https://destiny.mrliouword.com/api/stripe/webhook",
+      "created": "2026-12-20",
+      "events": 7,
+      "api_version": "2024-06-20",
+      "node": "MRL_Destiny_Gateway",
+      "unsigned_post_test": "未測"
+    },
+    {
+      "id": null,
+      "url": "https://mrliouword-root.z814241.workers.dev/stripe/webhook",
+      "node": "mrliouword-root（根源帳本）",
+      "status": "未登錄於 Stripe；密鑰未設（/health stripe_webhook_configured=false）→ 待 Owner"
+    }
+  ],
+  "stripe_product_groups": [
+    {
+      "group": "app=mrl_destiny",
+      "count": 5,
+      "node": "MRL_Destiny_Gateway",
+      "created": "2026-12-20",
+      "payment_links": 0
+    },
+    {
+      "group": "tier=founder_pass",
+      "count": 1,
+      "node": "Root Owner 創辦人通行證（prod_Us39GbGRgqnqbK）",
+      "payment_links": 0
+    },
+    {
+      "group": "tier=credits_*/pro_*/enterprise_*（MRL AI 方案與點數）",
+      "count": 9,
+      "node": "根源 /pricing 目錄（8 條付款連結涵蓋其中 6 項）",
+      "payment_links": 8
+    },
+    {
+      "group": "tier=particle_*/infra_*/engine_*/tool_*/data_*/module_*/asset_*/platform_*/runtime_*（粒子服務目錄）",
+      "count": 45,
+      "node": "多個 Workers（見 stripe_worker_edges）",
+      "payment_links": 0,
+      "note": "metadata.files 指向之原始檔案（*.py/*.docx/*.zip）皆 待找回"
+    },
+    {
+      "group": "tier=solution_*（CareOS / Kiosk / ShengAI / OEM）",
+      "count": 4,
+      "node": "solution-vertical Workers + D1/KV/R2",
+      "payment_links": 0
+    },
+    {
+      "group": "無 metadata（2026-03〜05 建立之 MRL AI / 點數包）",
+      "count": 5,
+      "node": "根源 /pricing 目錄",
+      "payment_links": "部分"
+    }
+  ],
+  "stripe_worker_edges": [
+    {
+      "stripe_product": "prod_Us3DxPJU1qoWUz",
+      "product_name": "MRL ShengAI ISP 方案",
+      "declared_worker": "shengai_ISP",
+      "matched_cf_worker": "shengai-isp",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3DIqJTM3PSi9",
+      "product_name": "MRL Kiosk 攤車系統",
+      "declared_worker": "kiosk_agent",
+      "matched_cf_worker": "kiosk-agent",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3DIqJTM3PSi9",
+      "product_name": "MRL Kiosk 攤車系統",
+      "declared_worker": "kiosk_api",
+      "matched_cf_worker": "kiosk-api",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3D971bDx0dUC",
+      "product_name": "MRL CareOS 照護系統",
+      "declared_worker": "CareOS_kit",
+      "matched_cf_worker": "mrl-care-kit",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3D971bDx0dUC",
+      "product_name": "MRL CareOS 照護系統",
+      "declared_worker": "CareOS_proxy",
+      "matched_cf_worker": "careos-proxy",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": false,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3D0W3rNOFQDN",
+      "product_name": "MRL Synapse Bridge",
+      "declared_worker": "synapse_bridge",
+      "matched_cf_worker": "particle-synapse",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3C7sYVegSwr6",
+      "product_name": "MRL 頻率編解碼 API",
+      "declared_worker": "frequency_codec",
+      "matched_cf_worker": null,
+      "match_evidence": "待找回（無同名 Worker）",
+      "matched_worker_live": null
+    },
+    {
+      "stripe_product": "prod_Us3CsjZwictodJ",
+      "product_name": "MRL Snapshot 快照匯出",
+      "declared_worker": "snapshot_engine",
+      "matched_cf_worker": "particle-snapshot",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3CsjZwictodJ",
+      "product_name": "MRL Snapshot 快照匯出",
+      "declared_worker": "snapshot_export",
+      "matched_cf_worker": "particle-snapshot-export",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3CLgW8B1Ol01",
+      "product_name": "MRL FLPKG 粒子包下載",
+      "declared_worker": "FLPKG_distributor",
+      "matched_cf_worker": "mrl-flpkg-distributor",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3Cr1gHm4L1fP",
+      "product_name": "MRL Particle Memory 存取",
+      "declared_worker": "particle_memory",
+      "matched_cf_worker": "particle-memory",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3Cr1gHm4L1fP",
+      "product_name": "MRL Particle Memory 存取",
+      "declared_worker": "AI_memory",
+      "matched_cf_worker": "mrliouword-ai-memory",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3C41KU88QpEv",
+      "product_name": "MRL API Gateway 存取",
+      "declared_worker": "FlowAgent_api",
+      "matched_cf_worker": "particle-flowagent-api",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3C41KU88QpEv",
+      "product_name": "MRL API Gateway 存取",
+      "declared_worker": "forge_gateway",
+      "matched_cf_worker": "mrl-forge-gateway",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3CFFbWrjUI1w",
+      "product_name": "MRL 社群自動發布",
+      "declared_worker": "social_content",
+      "matched_cf_worker": "mrl-social-content-gen",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3BUhbx50rYnk",
+      "product_name": "MRL SimHash 相似度比對",
+      "declared_worker": "simhash64_engine",
+      "matched_cf_worker": "particle-simhash",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3BiE6TzadWnT",
+      "product_name": "MRL FlowMap 視覺化",
+      "declared_worker": "flowmap_core",
+      "matched_cf_worker": "particle-flowmap",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3BiE6TzadWnT",
+      "product_name": "MRL FlowMap 視覺化",
+      "declared_worker": "flowmap_html",
+      "matched_cf_worker": "particle-flowmap-html",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3BiE6TzadWnT",
+      "product_name": "MRL FlowMap 視覺化",
+      "declared_worker": "flowmap_svg",
+      "matched_cf_worker": "particle-flowmap-svg",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3BYVMOF2sPsd",
+      "product_name": "MRL 關鍵字萃取分析",
+      "declared_worker": "keyword_extraction_v3",
+      "matched_cf_worker": null,
+      "match_evidence": "待找回（無同名 Worker）",
+      "matched_worker_live": null
+    },
+    {
+      "stripe_product": "prod_Us3BLsK1OBEQj7",
+      "product_name": "MRL 影片/圖片生成",
+      "declared_worker": "content_delivery",
+      "matched_cf_worker": null,
+      "match_evidence": "待找回（無同名 Worker）",
+      "matched_worker_live": null
+    },
+    {
+      "stripe_product": "prod_Us3BYrRqJ3e62B",
+      "product_name": "MRL AI Persona 人格對話",
+      "declared_worker": "persona_emulator",
+      "matched_cf_worker": "particle-persona-emulator",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3AYvqdHc3GJp",
+      "product_name": "MRL 3D 掃描重建",
+      "declared_worker": "3DScanner_bridge",
+      "matched_cf_worker": null,
+      "match_evidence": "待找回（無同名 Worker）",
+      "matched_worker_live": null
+    },
+    {
+      "stripe_product": "prod_Us3AUzjZJk3spI",
+      "product_name": "MRL Deep Research 深度研究",
+      "declared_worker": "deep_research",
+      "matched_cf_worker": "particle-deepresearch",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3AWv8iox5JB9",
+      "product_name": "MRL AI 對話 API",
+      "declared_worker": "silly_api",
+      "matched_cf_worker": "mrl-silly-api",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    },
+    {
+      "stripe_product": "prod_Us3AWv8iox5JB9",
+      "product_name": "MRL AI 對話 API",
+      "declared_worker": "AI_gateway",
+      "matched_cf_worker": "mrliouword-ai-gateway",
+      "match_evidence": "INFERENCE(名稱對應)",
+      "matched_worker_live": true,
+      "liveness_rule": "health_http==200 或 root_http==200（依登錄之探測推導）"
+    }
+  ],
+  "github_repositories": [
+    {
+      "repo": "dofaromg/mrliouword-root",
+      "visibility": "public",
+      "relation_hint": "根源倉庫",
+      "is_root": true,
+      "backlink_to_root": true,
+      "status": "已對上原始檔"
+    },
+    {
+      "repo": "dofaromg/mrliouword-system",
+      "visibility": "public",
+      "relation_hint": "候選：app.mrliouword.com / Worker mrliouword-system 同名（12-23 仍在推送）",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "Mrliou/mrliouword-system",
+      "visibility": "public(fork)",
+      "relation_hint": "同名 fork",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "dofaromg/mrlioudb",
+      "visibility": "public",
+      "relation_hint": "待辨識",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "dofaromg/MRL_AI_SYSTEM",
+      "visibility": "public",
+      "relation_hint": "MRL_Docs 根源定義所在（喚醒規則依據檔）",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "dofaromg/flow-tasks",
+      "visibility": "public",
+      "relation_hint": "Worker flow-tasks / mrlflow-tasks 同名",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "dofaromg/flow-tasks-01",
+      "visibility": "private",
+      "relation_hint": "待辨識",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "dofaromg/Mrl_w01234567",
+      "visibility": "public",
+      "relation_hint": "待辨識",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "dofaromg/mrl-blackhole-notion-pilot",
+      "visibility": "private",
+      "relation_hint": "Notion 收斂相關（候選）",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "dofaromg/Ai_asicomputer",
+      "visibility": "private",
+      "relation_hint": "候選：mrl-asi-core / mrl-kernel",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "dofaromg/MrliouAI-box",
+      "visibility": "private",
+      "relation_hint": "待辨識",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "dofaromg/MRL_ASI_system",
+      "visibility": "public",
+      "relation_hint": "候選：mrl-asi-core",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "dofaromg/Mrl_ai-Assist",
+      "visibility": "private",
+      "relation_hint": "Stripe prod_Us54kCxWoo2cgP（AI Assist SDK）候選來源",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "dofaromg/home",
+      "visibility": "private",
+      "relation_hint": "待辨識",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "dofaromg/MRL-lecrev",
+      "visibility": "private",
+      "relation_hint": "待辨識",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "dofaromg/nextjs",
+      "visibility": "private",
+      "relation_hint": "候選：R2 flow-next-app-opennext-cache",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "dofaromg/particle-file-system",
+      "visibility": "private",
+      "relation_hint": "候選：particle-* 工具群",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "dofaromg/omniroute-deploy",
+      "visibility": "public",
+      "relation_hint": "待辨識",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "Mrliou/Mrl_Mother",
+      "visibility": "private",
+      "relation_hint": "候選：flowagent-mother / mrl-mother-platform",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "Mrliou/MRL_AI_world",
+      "visibility": "internal",
+      "relation_hint": "候選：mrl-globe / World Platform",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "Mrliou/MRL-Autonomous-Evolution-Stack-AES-",
+      "visibility": "internal",
+      "relation_hint": "候選：mrl-evolution-engine",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "Mrliou/flow-tasks",
+      "visibility": "private",
+      "relation_hint": "同名",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "Mrliou/miniature-winner",
+      "visibility": "internal",
+      "relation_hint": "待辨識",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    },
+    {
+      "repo": "Mrliou/bookish-waddle",
+      "visibility": "public",
+      "relation_hint": "待辨識",
+      "is_root": false,
+      "backlink_to_root": false,
+      "status": "待找回（來源對應待 Owner 確認）"
+    }
+  ],
+  "cloudflare_data_stores": [
+    {
+      "original_name": "mrl_club_ai",
+      "mrl_identity": "MRL_NODE_CF_D1",
+      "kind": "D1",
+      "created_on": "2026-12-03",
+      "likely_owner_worker": "mrl-club-ai",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrl-apiworks-db",
+      "mrl_identity": "MRL_NODE_CF_D1",
+      "kind": "D1",
+      "created_on": "2026-08-26",
+      "likely_owner_worker": "mrl-apiworks",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrliouai_db",
+      "mrl_identity": "MRL_NODE_CF_D1",
+      "kind": "D1",
+      "created_on": "2026-07-20",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrlnode",
+      "mrl_identity": "MRL_NODE_CF_D1",
+      "kind": "D1",
+      "created_on": "2026-07-17",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrl-chat-platform-db",
+      "mrl_identity": "MRL_NODE_CF_D1",
+      "kind": "D1",
+      "created_on": "2026-05-14",
+      "likely_owner_worker": "mrl-chat-platform",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrl_platform_db",
+      "mrl_identity": "MRL_NODE_CF_D1",
+      "kind": "D1",
+      "created_on": "2026-04-10",
+      "likely_owner_worker": "mrl-platform",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "spider-web-topology",
+      "mrl_identity": "MRL_NODE_CF_D1",
+      "kind": "D1",
+      "created_on": "2026-04-01",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "spider-web-topology-db",
+      "mrl_identity": "MRL_NODE_CF_D1",
+      "kind": "D1",
+      "created_on": "2026-04-01",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrl-user-layer-db",
+      "mrl_identity": "MRL_NODE_CF_D1",
+      "kind": "D1",
+      "created_on": "2026-03-31",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "careos-db",
+      "mrl_identity": "MRL_NODE_CF_D1",
+      "kind": "D1",
+      "created_on": "2026-03-14",
+      "likely_owner_worker": "careos-proxy",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "shengai-isp-db",
+      "mrl_identity": "MRL_NODE_CF_D1",
+      "kind": "D1",
+      "created_on": "2026-02-01",
+      "likely_owner_worker": "shengai-isp",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrl-ai-db",
+      "mrl_identity": "MRL_NODE_CF_D1",
+      "kind": "D1",
+      "created_on": "2026-01-25",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "kiosk-douhua-db",
+      "mrl_identity": "MRL_NODE_CF_D1",
+      "kind": "D1",
+      "created_on": "2026-01-22",
+      "likely_owner_worker": "kiosk-api",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "hcra-spec-db",
+      "mrl_identity": "MRL_NODE_CF_D1",
+      "kind": "D1",
+      "created_on": "2026-01-10",
+      "likely_owner_worker": "mrl-flow-forge",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrliouword-db",
+      "mrl_identity": "MRL_NODE_CF_D1",
+      "kind": "D1",
+      "created_on": "2026-01-08",
+      "likely_owner_worker": "mrliouword",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "spider-web-cache",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrliouword-vault",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "spider-web-nodes",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "spider-web-routing",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "evolution-engine-kv",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": "mrl-evolution-engine",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "fpp-sandbox-kv",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": "mrl-fpp-sandbox",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrl-user-sessions",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "particle-auth-vault",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": "particle-auth-gateway",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrl-adobe-particles",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "3d-camera-origin",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "flpkg-distributor-kv",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": "mrl-flpkg-distributor",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "careos-cache",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": "careos-proxy",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrliouword-root-events-kv",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": "mrliouword-root",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": true
+    },
+    {
+      "original_name": "kiosk-douhua-cache",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": "kiosk-api",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "shengai-isp-cache",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": "shengai-isp",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrl-physics-vault",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrl-user-cache",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "kiosk-douhua-assets",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": "kiosk-api",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrl-token-vault",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrl-platform-cache",
+      "mrl_identity": "MRL_NODE_CF_KV",
+      "kind": "KV",
+      "likely_owner_worker": "mrl-platform",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "careos-files",
+      "mrl_identity": "MRL_NODE_CF_R2",
+      "kind": "R2",
+      "created_on": "2026-03-14",
+      "likely_owner_worker": "careos-proxy",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "flow-next-app-opennext-cache",
+      "mrl_identity": "MRL_NODE_CF_R2",
+      "kind": "R2",
+      "created_on": "2026-05-28",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "kiosk-douhua-images",
+      "mrl_identity": "MRL_NODE_CF_R2",
+      "kind": "R2",
+      "created_on": "2026-01-22",
+      "likely_owner_worker": "kiosk-api",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrl-tools",
+      "mrl_identity": "MRL_NODE_CF_R2",
+      "kind": "R2",
+      "created_on": "2026-02-05",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrl-user-assets",
+      "mrl_identity": "MRL_NODE_CF_R2",
+      "kind": "R2",
+      "created_on": "2026-03-31",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrlioubook",
+      "mrl_identity": "MRL_NODE_CF_R2",
+      "kind": "R2",
+      "created_on": "2025-12-27",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "mrliouword-engineering",
+      "mrl_identity": "MRL_NODE_CF_R2",
+      "kind": "R2",
+      "created_on": "2026-03-10",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "shengai-isp-files",
+      "mrl_identity": "MRL_NODE_CF_R2",
+      "kind": "R2",
+      "created_on": "2026-02-01",
+      "likely_owner_worker": "shengai-isp",
+      "owner_evidence": "INFERENCE(名稱相近)",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "spider-web-configs",
+      "mrl_identity": "MRL_NODE_CF_R2",
+      "kind": "R2",
+      "created_on": "2026-04-01",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    },
+    {
+      "original_name": "spider-web-snapshots",
+      "mrl_identity": "MRL_NODE_CF_R2",
+      "kind": "R2",
+      "created_on": "2026-04-01",
+      "likely_owner_worker": null,
+      "owner_evidence": "待找回",
+      "backlink_to_root": false
+    }
+  ],
+  "cloudflare_workers": [
+    {
+      "original_name": "mrliouword",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrliouword.z814241.workers.dev",
+      "created_on": "2025-12-28",
+      "modified_on": "2025-12-28",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "線上但簽章待找回",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrliouword-private",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrliouword-private.z814241.workers.dev",
+      "created_on": "2026-01-06",
+      "modified_on": "2026-12-08",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "MRL_API_Gateway",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-auth-gateway",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-auth-gateway.z814241.workers.dev",
+      "created_on": "2026-01-06",
+      "modified_on": "2026-03-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-api",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-api.z814241.workers.dev",
+      "created_on": "2026-01-09",
+      "modified_on": "2026-09-29",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "302",
+        "root_http": "302",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "待找回（探測非 200）",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "kiosk-agent",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "solution-vertical",
+      "url": "https://kiosk-agent.z814241.workers.dev",
+      "created_on": "2026-01-22",
+      "modified_on": "2026-01-31",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "小荳助手",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "kiosk-api",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "solution-vertical",
+      "url": "https://kiosk-api.z814241.workers.dev",
+      "created_on": "2026-01-22",
+      "modified_on": "2026-01-25",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "線上但簽章待找回",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "flowagent-mother",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "flow-named",
+      "url": "https://flowagent-mother.z814241.workers.dev",
+      "created_on": "2026-01-25",
+      "modified_on": "2026-01-25",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "線上但簽章待找回",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "fluin-lifeform",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "flow-named",
+      "url": "https://fluin-lifeform.z814241.workers.dev",
+      "created_on": "2026-01-25",
+      "modified_on": "2026-01-25",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "線上但簽章待找回",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "zhizhang-system",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "flow-named",
+      "url": "https://zhizhang-system.z814241.workers.dev",
+      "created_on": "2026-01-25",
+      "modified_on": "2026-01-31",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-artifact",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-artifact.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-calendar",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-calendar.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-camera",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-camera.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-chat",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-chat.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "Particle Factory",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-config",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-config.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-connector",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-connector.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-file",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-file.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-map",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-map.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-memory",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-memory.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-10-24",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-message",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-message.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-notify",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-notify.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-project",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-project.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-reminder",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-reminder.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-research",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-research.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-search",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-search.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-share",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-share.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-speech",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-speech.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-style",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-style.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-sync",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-sync.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-theme",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-theme.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-user",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-user.z814241.workers.dev",
+      "created_on": "2026-01-26",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-atom",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-atom.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-attention",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-attention.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-branch",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-branch.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-browser",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-browser.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-darkmode",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-darkmode.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-01-28",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "particle-darkmode",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-deepresearch",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-deepresearch.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-delta",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-delta.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-emoji",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-emoji.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-error",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-error.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-export",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-export.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-font",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-font.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-01-28",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "particle-font",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-gcalendar",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-gcalendar.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-gdrive",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-gdrive.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-gmail",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-gmail.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-haptic",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-haptic.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-inspire",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-inspire.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-location",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-location.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-permissions",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-permissions.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-privacy",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-privacy.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-pvm",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-pvm.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-reversible",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-reversible.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-shortcuts",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-shortcuts.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-01-28",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "particle-shortcuts",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-simhash",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-simhash.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-skills",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-skills.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-synapse",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-synapse.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-syntax",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-syntax.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-01-28",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "particle-syntax",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-time",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-time.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-usage",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-usage.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-voice",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-voice.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-websearch",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-websearch.z814241.workers.dev",
+      "created_on": "2026-01-28",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "flow-tasks",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "flow-named",
+      "url": "https://flow-tasks.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-12-04",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "線上但簽章待找回",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrliou-metaenv",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrliou-metaenv.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-01-31",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "線上但簽章待找回",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrliou-partner",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrliou-partner.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-01-31",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "Mr.liou Partner AI",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrliouword-system",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrliouword-system.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-12-23",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "MRL_API_Gateway",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-agent-emulator",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-agent-emulator.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-auto-snapshot",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-auto-snapshot.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-autopack",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-autopack.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-boot",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-boot.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-console",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-console.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-dev-cli",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-dev-cli.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-diff-chart",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-diff-chart.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-diff-compress",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-diff-compress.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-diff-tracker",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-diff-tracker.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-diffmerge",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-diffmerge.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-dualsim",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-dualsim.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-flow-cli",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-flow-cli.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-flowagent-api",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-flowagent-api.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-flowmap",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-flowmap.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-flowmap-html",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-flowmap-html.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-flowmap-svg",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-flowmap-svg.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-flowshell",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-flowshell.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-fluin-codec",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-fluin-codec.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-15",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "MRL_Fluin_Codec_v3",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-fluin-expand",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-fluin-expand.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-fusion",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-fusion.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-hexflow",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-hexflow.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-memory-loader",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-memory-loader.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-memory-trainer",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-memory-trainer.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-modules-loader",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-modules-loader.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-patch",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-patch.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-persona-autoloader",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-persona-autoloader.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-persona-bundle",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-persona-bundle.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-persona-diff",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-persona-diff.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-persona-emulator",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-persona-emulator.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-persona-gui",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-persona-gui.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-persona-loader",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-persona-loader.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-persona-manager",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-persona-manager.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-pkg-creator",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-pkg-creator.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-pkg-loader",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-pkg-loader.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-qflpkg",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-qflpkg.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-qflpkg-compress",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-qflpkg-compress.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-qflpkg-diff",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-qflpkg-diff.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-qflpkg-loader",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-qflpkg-loader.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-registry",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-registry.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-replay",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-replay.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-10-01",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-seed-installer",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-seed-installer.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-seedkernel",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-seedkernel.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-snapshot",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-snapshot.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-snapshot-export",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-snapshot-export.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-syntax-check",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-syntax-check.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-universe-pack",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-universe-pack.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-unpacker",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-unpacker.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-version-tree",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-version-tree.z814241.workers.dev",
+      "created_on": "2026-01-31",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrliouword-app",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrliouword-app.z814241.workers.dev",
+      "created_on": "2026-02-01",
+      "modified_on": "2026-07-01",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrliou-l1-gate-runtime",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrliou-l1-gate-runtime.z814241.workers.dev",
+      "created_on": "2026-02-02",
+      "modified_on": "2026-02-02",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "404",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "待找回（探測非 200）",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-ai-gateway",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-ai-gateway.z814241.workers.dev",
+      "created_on": "2026-02-14",
+      "modified_on": "2026-05-15",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "401",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "線上但簽章待找回",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-sig-verify",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-sig-verify.z814241.workers.dev",
+      "created_on": "2026-02-14",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-system-hub",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-system-hub.z814241.workers.dev",
+      "created_on": "2026-02-15",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-doctor",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-doctor.z814241.workers.dev",
+      "created_on": "2026-02-16",
+      "modified_on": "2026-02-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "線上但簽章待找回",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "shengai-isp",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "solution-vertical",
+      "url": "https://shengai-isp.z814241.workers.dev",
+      "created_on": "2026-02-18",
+      "modified_on": "2026-03-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "線上但簽章待找回",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrlflow-tasks",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrlflow-tasks.z814241.workers.dev",
+      "created_on": "2026-02-20",
+      "modified_on": "2026-12-04",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "線上但簽章待找回",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrliouword-ai-gateway",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrliouword-ai-gateway.z814241.workers.dev",
+      "created_on": "2026-03-10",
+      "modified_on": "2026-03-10",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "線上但簽章待找回",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrliouword-ai-memory",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrliouword-ai-memory.z814241.workers.dev",
+      "created_on": "2026-03-10",
+      "modified_on": "2026-03-10",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "mrliouword-ai-memory",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "metaenv-ctrl",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "other-named",
+      "url": "https://metaenv-ctrl.z814241.workers.dev",
+      "created_on": "2026-03-14",
+      "modified_on": "2026-03-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-care-kit",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-care-kit.z814241.workers.dev",
+      "created_on": "2026-03-14",
+      "modified_on": "2026-03-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "404",
+        "health_service": "careos-workers-gap11-20",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-cloud-bridge",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-cloud-bridge.z814241.workers.dev",
+      "created_on": "2026-03-14",
+      "modified_on": "2026-03-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "mrl-cloud-bridge",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-esign",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-esign.z814241.workers.dev",
+      "created_on": "2026-03-14",
+      "modified_on": "2026-03-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "404",
+        "health_service": "careos-gap06-esign",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-flow-forge",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-flow-forge.z814241.workers.dev",
+      "created_on": "2026-03-14",
+      "modified_on": "2026-03-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "404",
+        "health_service": "flow-forge-hcra",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-forge-gateway",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-forge-gateway.z814241.workers.dev",
+      "created_on": "2026-03-14",
+      "modified_on": "2026-03-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "404",
+        "health_service": "flow-forge-carehome",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-forge-loop",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-forge-loop.z814241.workers.dev",
+      "created_on": "2026-03-14",
+      "modified_on": "2026-03-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "404",
+        "health_service": "flow-forge-loop",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-forge-seal",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-forge-seal.z814241.workers.dev",
+      "created_on": "2026-03-14",
+      "modified_on": "2026-03-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "404",
+        "health_service": "flow-forge-deliver",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-form-engine",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-form-engine.z814241.workers.dev",
+      "created_on": "2026-03-14",
+      "modified_on": "2026-03-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "404",
+        "health_service": "careos-form-engine",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-kernel",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-kernel.z814241.workers.dev",
+      "created_on": "2026-03-14",
+      "modified_on": "2026-03-15",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "mrl-asi-kernel",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-librarian",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-librarian.z814241.workers.dev",
+      "created_on": "2026-03-14",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "mrl-librarian",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-messaging",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-messaging.z814241.workers.dev",
+      "created_on": "2026-03-14",
+      "modified_on": "2026-03-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "404",
+        "health_service": "careos-gap05-messaging",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-network-layer",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-network-layer.z814241.workers.dev",
+      "created_on": "2026-03-14",
+      "modified_on": "2026-03-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-particle-collapse-engine",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-particle-collapse-engine.z814241.workers.dev",
+      "created_on": "2026-03-14",
+      "modified_on": "2026-03-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-schedule-kit",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-schedule-kit.z814241.workers.dev",
+      "created_on": "2026-03-14",
+      "modified_on": "2026-03-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "404",
+        "health_service": "careos-workers-gap08-10",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-voice-io",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-voice-io.z814241.workers.dev",
+      "created_on": "2026-03-14",
+      "modified_on": "2026-03-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "404",
+        "health_service": "careos-gap07-voice",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-health-dashboard",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-health-dashboard.z814241.workers.dev",
+      "created_on": "2026-03-14",
+      "modified_on": "2026-03-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "particle-health-dashboard",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "liou-app",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "other-named",
+      "url": "https://liou-app.z814241.workers.dev",
+      "created_on": "2026-03-15",
+      "modified_on": "2026-03-22",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "mrliouword",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-globe",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-globe.z814241.workers.dev",
+      "created_on": "2026-03-15",
+      "modified_on": "2026-03-15",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "MRL_Globe_v3.1",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-health-monitor",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-health-monitor.z814241.workers.dev",
+      "created_on": "2026-03-15",
+      "modified_on": "2026-03-15",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "mrl-health-monitor",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-observer",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-observer.z814241.workers.dev",
+      "created_on": "2026-03-15",
+      "modified_on": "2026-03-15",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "404",
+        "health_service": "mrl-observer",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-sync-engine",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-sync-engine.z814241.workers.dev",
+      "created_on": "2026-03-15",
+      "modified_on": "2026-03-15",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "404",
+        "health_service": "mrl-sync-engine",
+        "mrl_signature_in_health": false
+      },
+      "status": "線上但簽章待找回",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-toolbox-router",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-toolbox-router.z814241.workers.dev",
+      "created_on": "2026-03-15",
+      "modified_on": "2026-03-15",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "particle-toolbox-router",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-agi",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-agi.z814241.workers.dev",
+      "created_on": "2026-03-16",
+      "modified_on": "2026-05-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "302",
+        "root_http": "302",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "待找回（探測非 200）",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-supercomputer-team",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-supercomputer-team.z814241.workers.dev",
+      "created_on": "2026-03-16",
+      "modified_on": "2026-03-16",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "mrl-supercomputer-team",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "careos-proxy",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "solution-vertical",
+      "url": "https://careos-proxy.z814241.workers.dev",
+      "created_on": "2026-03-19",
+      "modified_on": "2026-03-23",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "404",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "待找回（探測非 200）",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-deploy-v12",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-deploy-v12.z814241.workers.dev",
+      "created_on": "2026-03-19",
+      "modified_on": "2026-03-19",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-flowexec-gateway",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-flowexec-gateway.z814241.workers.dev",
+      "created_on": "2026-03-19",
+      "modified_on": "2026-03-28",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "mrl-flowexec-gateway",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-flowexec-static",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-flowexec-static.z814241.workers.dev",
+      "created_on": "2026-03-19",
+      "modified_on": "2026-03-23",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-social-content-gen",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-social-content-gen.z814241.workers.dev",
+      "created_on": "2026-03-19",
+      "modified_on": "2026-03-22",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "mrl-social-content-gen",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-dashboard",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-dashboard.z814241.workers.dev",
+      "created_on": "2026-03-20",
+      "modified_on": "2026-03-20",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "mrl-dashboard",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrlsillyai",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrlsillyai.z814241.workers.dev",
+      "created_on": "2026-03-22",
+      "modified_on": "2026-03-22",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "403",
+        "root_http": "403",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "待找回（探測非 200）",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-access-gateway",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-access-gateway.z814241.workers.dev",
+      "created_on": "2026-03-23",
+      "modified_on": "2026-03-23",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "404",
+        "health_service": "mrl-access-gateway",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-asi-core",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-asi-core.z814241.workers.dev",
+      "created_on": "2026-03-23",
+      "modified_on": "2026-03-23",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-flowexec-bus",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-flowexec-bus.z814241.workers.dev",
+      "created_on": "2026-03-23",
+      "modified_on": "2026-03-23",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "404",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "待找回（探測非 200）",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "hansilly",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "other-named",
+      "url": "https://hansilly.z814241.workers.dev",
+      "created_on": "2026-03-26",
+      "modified_on": "2026-03-26",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "404",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "待找回（探測非 200）",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mibao",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "other-named",
+      "url": "https://mibao.z814241.workers.dev",
+      "created_on": "2026-03-26",
+      "modified_on": "2026-03-26",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "404",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "待找回（探測非 200）",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-evolution-engine",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-evolution-engine.z814241.workers.dev",
+      "created_on": "2026-03-27",
+      "modified_on": "2026-03-27",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-flpkg-distributor",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-flpkg-distributor.z814241.workers.dev",
+      "created_on": "2026-03-28",
+      "modified_on": "2026-03-28",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "mrl-flpkg-distributor",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-fpp-sandbox",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-fpp-sandbox.z814241.workers.dev",
+      "created_on": "2026-03-28",
+      "modified_on": "2026-03-28",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "mrl-fpp-sandbox",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-silly-api",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-silly-api.z814241.workers.dev",
+      "created_on": "2026-03-28",
+      "modified_on": "2026-04-09",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "mrl-silly-api",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-store",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-store.z814241.workers.dev",
+      "created_on": "2026-03-28",
+      "modified_on": "2026-11-27",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "MRL_Store",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "summer-art-4940",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "auto-generated-name",
+      "url": "https://summer-art-4940.z814241.workers.dev",
+      "created_on": "2026-03-28",
+      "modified_on": "2026-11-27",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "302",
+        "root_http": "302",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "待找回（探測非 200）",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-reasoning-engine",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-reasoning-engine.z814241.workers.dev",
+      "created_on": "2026-03-29",
+      "modified_on": "2026-03-29",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "MRL_Reasoning_Engine",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-platform",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-platform.z814241.workers.dev",
+      "created_on": "2026-03-30",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "particle-mcp-server",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "particle-tools",
+      "url": "https://particle-mcp-server.z814241.workers.dev",
+      "created_on": "2026-04-14",
+      "modified_on": "2026-04-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-hf-mcp-bridge",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-hf-mcp-bridge.z814241.workers.dev",
+      "created_on": "2026-05-04",
+      "modified_on": "2026-05-04",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "mrl-hf-mcp-bridge",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-hf-mirror-api",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-hf-mirror-api.z814241.workers.dev",
+      "created_on": "2026-05-04",
+      "modified_on": "2026-05-04",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "mrl-hf-mirror-api",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-particle-team",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-particle-team.z814241.workers.dev",
+      "created_on": "2026-05-06",
+      "modified_on": "2026-05-06",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "MRL Particle Team MCP",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-chat-platform",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-chat-platform.z814241.workers.dev",
+      "created_on": "2026-05-14",
+      "modified_on": "2026-07-20",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "404",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "待找回（探測非 200）",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-ext-ingest",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-ext-ingest.z814241.workers.dev",
+      "created_on": "2026-05-14",
+      "modified_on": "2026-05-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "401",
+        "root_http": "401",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "待找回（探測非 200）",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrliouword-ai-chat-bridge",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrliouword-ai-chat-bridge.z814241.workers.dev",
+      "created_on": "2026-05-14",
+      "modified_on": "2026-05-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "404",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "unicorn-main",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "other-named",
+      "url": "https://unicorn-main.z814241.workers.dev",
+      "created_on": "2026-05-14",
+      "modified_on": "2026-05-14",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "404",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "待找回（探測非 200）",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-super-master",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-super-master.z814241.workers.dev",
+      "created_on": "2026-05-15",
+      "modified_on": "2026-06-03",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-visualparticle-main-20260514",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-visualparticle-main-20260514.z814241.workers.dev",
+      "created_on": "2026-05-18",
+      "modified_on": "2026-05-18",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "404",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "待找回（探測非 200）",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-mainstream-absorber",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-mainstream-absorber.z814241.workers.dev",
+      "created_on": "2026-05-21",
+      "modified_on": "2026-05-21",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": "mrl-mainstream-absorber",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrliousilly",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrliousilly.z814241.workers.dev",
+      "created_on": "2026-05-29",
+      "modified_on": "2026-12-19",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-anthropic-violations-record-20260605",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-anthropic-violations-record-20260605.z814241.workers.dev",
+      "created_on": "2026-06-05",
+      "modified_on": "2026-06-05",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "404",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "待找回（探測非 200）",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-apiworks",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-apiworks.z814241.workers.dev",
+      "created_on": "2026-07-23",
+      "modified_on": "2026-08-26",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "線上但簽章待找回",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrliouword-root",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "root",
+      "url": "https://mrliouword-root.z814241.workers.dev",
+      "created_on": "2026-08-27",
+      "modified_on": "2026-12-23",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "404",
+        "health_service": "mrliouword-root",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "dofaromg/mrliouword-root（wrangler.toml name=mrliouword-root；FACT）",
+      "backlink_to_root": true,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-mother-platform",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-mother-platform.z814241.workers.dev",
+      "created_on": "2026-10-01",
+      "modified_on": "2026-10-01",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "chatgpt-atlas-app",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "other-named",
+      "url": "https://chatgpt-atlas-app.z814241.workers.dev",
+      "created_on": "2026-10-02",
+      "modified_on": "2026-10-02",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "404",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "待找回（探測非 200）",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "delicate-snow-42bb",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "auto-generated-name",
+      "url": "https://delicate-snow-42bb.z814241.workers.dev",
+      "created_on": "2026-10-02",
+      "modified_on": "2026-10-02",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "線上但簽章待找回",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "lively-tree-6051",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "auto-generated-name",
+      "url": "https://lively-tree-6051.z814241.workers.dev",
+      "created_on": "2026-10-31",
+      "modified_on": "2026-11-27",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "200",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "線上但簽章待找回",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "vector-attention-engine",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "other-named",
+      "url": "https://vector-attention-engine.z814241.workers.dev",
+      "created_on": "2026-11-03",
+      "modified_on": "2026-11-03",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "200",
+        "root_http": "404",
+        "health_service": "vector-attention-engine",
+        "mrl_signature_in_health": true
+      },
+      "status": "已對上原始檔",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    },
+    {
+      "original_name": "mrl-club-ai",
+      "mrl_identity": "MRL_NODE_CF_WORKER",
+      "name_family": "mrl-named",
+      "url": "https://mrl-club-ai.z814241.workers.dev",
+      "created_on": "2026-12-03",
+      "modified_on": "2026-12-03",
+      "probe": {
+        "date": "2026-12-23",
+        "health_http": "404",
+        "root_http": "404",
+        "health_service": null,
+        "mrl_signature_in_health": false
+      },
+      "status": "待找回（探測非 200）",
+      "source_repo": "待找回",
+      "backlink_to_root": false,
+      "evidence_level": "FACT(探測)"
+    }
+  ],
+  "unresolved": [
+    "mrliouhan.ai 無回應（路由規格之官方後端）",
+    "Club / Destiny / APIWorks / App 的程式來源倉庫，皆待 Owner 指認",
+    "187 個 Workers 的 source_repo 待找回（根源 worker mrliouword-root 已對上本倉庫 wrangler.toml）；可由 Workers Builds 設定或 wrangler 專案回填",
+    "Stripe 粒子服務商品 metadata.files 指向之原始檔（*.py/*.docx/*.zip）位置待找回",
+    "4 個隨機命名 Worker（lively-tree-6051、delicate-snow-42bb、summer-art-4940、unicorn-main）用途待辨識",
+    "D1 mrliouword-db（13.9 MB，最大）之擁有者待找回"
+  ],
+  "webhook_id_note": "Stripe webhook 端點以短參照（WH-*）登錄；原始端點 ID 與帳戶 ID 留在 Stripe 後台，不入公開倉庫。",
+  "revisions": [
+    {
+      "date": "2026-12-26",
+      "note": "依 PR #26 審查更正：根源 worker source_repo 對上本倉庫；商品↔Worker 邊的 live 旗標改由探測推導（kiosk-api→true）；非 fork 倉庫數 24→23；新增簽章且 health 200 之交集 154。只增不改：原探測值未動。"
+    }
+  ]
+}

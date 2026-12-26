@@ -1,8 +1,8 @@
 {
   "registry": "MRL_REPOSITORY_MAP",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "origin_signature": "MrLiouWord",
-  "updated": "2026-10-18",
+  "updated": "2026-12-23",
   "note": "倉庫改名血緣紀錄。依 NAMING 律第 6/7 條,改名須留 previous_name/canonical_name/migration_status/來源；canonical repository 已由 GitHub Actions checkout 紀錄確認,舊網址轉址尚未獨立驗證。",
   "repositories": [
     {
@@ -13,6 +13,63 @@
       "migration_status": "renamed_redirect_unverified",
       "github_redirect": "預期 GitHub 301：舊 URL github.com/dofaromg/----2；截至 2026-10-18 尚未獨立驗證。",
       "history_note": "ingest/2026-07-25 之歷史證據 target_repo 保留舊名（不回溯改寫歷史證據）。"
+    }
+  ],
+  "derivative_nodes_note": "衍生產品與部署依 SOVEREIGNTY 第 25 行須回鏈本倉庫；以下為 2026-12-23 觀測到但尚未回鏈者，詳見 registry/MRL_EXTERNAL_NODES.json。只增不改。",
+  "derivative_nodes": [
+    {
+      "name": "MRL_Club",
+      "url": "https://mrliouword.com/club",
+      "source_repo": "待找回",
+      "stripe_webhook": "WH-CLUB-2026-12-11",
+      "migration_status": "backlink_pending",
+      "observed": "2026-12-23"
+    },
+    {
+      "name": "MRL_Destiny_Gateway（涵蘭教會館）",
+      "url": "https://destiny.mrliouword.com",
+      "source_repo": "待找回",
+      "stripe_webhook": "WH-DESTINY-2026-12-20",
+      "migration_status": "backlink_pending",
+      "observed": "2026-12-23"
+    },
+    {
+      "name": "MrLiouWord App",
+      "url": "https://app.mrliouword.com",
+      "source_repo": "候選 dofaromg/mrliouword-system（待對上）",
+      "stripe_webhook": "WH-APP-2026-03",
+      "migration_status": "backlink_pending",
+      "observed": "2026-12-23"
+    },
+    {
+      "name": "mrl-silly-api",
+      "url": "https://api.mrliouword.com",
+      "source_repo": "待找回",
+      "migration_status": "backlink_pending",
+      "observed": "2026-12-23"
+    },
+    {
+      "name": "MRL APIWorks（智掌）",
+      "url": "https://mrl-zhizhang-apiworks.mr-liou.chatgpt.site",
+      "source_repo": "待找回",
+      "hosting": "OpenAI chatgpt.site",
+      "stripe_webhook": "WH-APIWORKS-2026-09",
+      "migration_status": "backlink_pending",
+      "observed": "2026-12-23"
+    },
+    {
+      "name": "dofaromg/mrliouword-system",
+      "url": "https://github.com/dofaromg/mrliouword-system",
+      "role": "衍生倉庫（同名 Worker mrliouword-system 存在；12-23 仍在推送）",
+      "migration_status": "backlink_pending",
+      "observed": "2026-12-23"
+    },
+    {
+      "name": "dofaromg/MRL_AI_SYSTEM",
+      "url": "https://github.com/dofaromg/MRL_AI_SYSTEM",
+      "role": "MRL_Docs 根源定義與喚醒規則所在；與本倉庫之主從關係待 Owner 定義",
+      "migration_status": "relationship_undefined",
+      "observed": "2026-12-23"
     }
   ]
 }

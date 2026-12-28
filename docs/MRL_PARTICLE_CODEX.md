@@ -27,7 +27,7 @@ Notion 定義層變動 (MRL_EXT_NOTION)
 ```
 
 - 進入點:[`workers/notion-webhook/src/index.js`](../workers/notion-webhook/src/index.js) 的 `handleTriggeredAction()`。
-- 這條線正好落在 [World Model 收斂閉環](https://app.notion.com/p/3c38eeeec5b581be907ad10f49a51f1a)(World State → Memory → Evidence → … → Backfill)上。
+- 這條線正好落在 [World Model 收斂閉環](https://app.notion.com/p/3c38eeeec5b581be907ad10f49a51f1a) (World State → Memory → Evidence → … → Backfill)上。
 
 ## 3. 治理:自動化只提案,Root Owner 定稿
 

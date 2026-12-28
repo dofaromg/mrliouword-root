@@ -45,6 +45,7 @@ DL580
 | [MRL 系統狀態核對 2026-12-23](docs/MRL_SYSTEM_STATUS_2026-12-23.md) | 金流實況(第一筆付款、銀行已綁、4 個 webhook 端點)、根源帳本未落帳、Club／Destiny 待歸位、風險與分工 |
 | [MRL 外部節點回填](docs/MRL_EXTERNAL_NODES.md) | 188 Workers／45 資料庫／5 線上服務、1 無回應／4 webhook／Stripe↔Worker 關係之索引回填；登錄檔 `registry/MRL_EXTERNAL_NODES.json`，重放腳本 `tools/mrl_nodes_probe.sh` |
 | [MRL 雲母體備份紀錄 2026-12-26](docs/MRL_BACKUP_LOG.md) | main `3014956` 的 101 個追蹤檔中 99 檔（不含 `examples/` 2 檔）逐檔鏡像至 Dropbox `MRL_ROOT_BACKUP/2026-12-26_main_3014956/`，99／99 content_hash 比對通過；含切片重組命令、排除項與下一排程 |
+| [MRL 連結建構資料庫](docs/MRL_LINK_INDEX.md) | 根源倉庫全部連結與端點的統一索引與實測（內部 67／0 失效、外部 254／201 為 200、Dropbox 抽驗 12／12、Stripe 8／8）；登錄檔 `registry/MRL_LINK_INDEX.json`，重放 `tools/mrl_link_check.sh` |
 | [Cloudflare 連線設定](docs/MRL_CLOUDFLARE_SETUP.md) | API Token 政策與 OpenAI 網域驗證流程 |
 | [隱私權政策（草案）](docs/legal/PRIVACY_POLICY.md) | 對外服務的隱私權政策草案，待法律審閱 |
 | [服務條款（草案）](docs/legal/TERMS_OF_SERVICE.md) | 對外服務的使用條款草案，待法律審閱 |

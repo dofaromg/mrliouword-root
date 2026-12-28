@@ -31,11 +31,14 @@ def strip_code(s):
     # 1) 移除圍欄程式碼區塊：開頭 ``` 或 ~~~（長度 >=3），結尾須同字元且長度 >= 開頭
     out=[];fence=None
     for line in s.split('\n'):
-        m=re.match(r'^\s{0,3}(`{3,}|~{3,})',line)
         if fence is None:
-            if m: fence=m.group(1); continue
+            # 開啟圍欄：反引號圍欄的資訊字串不得含反引號（CommonMark）；~~~ 圍欄不限
+            m=re.match(r'^\s{0,3}(`{3,})(?!.*`)|^\s{0,3}(~{3,})',line)
+            if m: fence=m.group(1) or m.group(2); continue
             out.append(line)
         else:
+            # 關閉圍欄：只能是同字元、長度不短於開頭、其後僅空白
+            m=re.match(r'^\s{0,3}(`{3,}|~{3,})\s*$',line)
             if m and m.group(1)[0]==fence[0] and len(m.group(1))>=len(fence): fence=None
     s='\n'.join(out)
     # 2) 移除行內程式碼：反引號串長度相符者成對

@@ -12,6 +12,8 @@ import re,os,glob,sys
 bad=0;total=0
 for f in ['README.md']+glob.glob('docs/**/*.md',recursive=True)+glob.glob('registry/*.md'):
     s=open(f,encoding='utf-8').read()
+    s=re.sub(r'```.*?```','',s,flags=re.S)   # 去除程式碼區塊
+    s=re.sub(r'`[^`\n]*`','',s)              # 去除行內程式碼（文件中的範例不算連結）
     for m in re.finditer(r'\]\(([^)\s#]+)(?:#[^)]*)?\)',s):
         t=m.group(1)
         if t.startswith(('http://','https://','mailto:')): continue
@@ -27,17 +29,21 @@ for u in https://mrliouword-root.z814241.workers.dev/health https://mrliouword.c
   printf "  %s %s\n" "$c" "$u"; [ "$c" = "200" ] || fail=1
 done
 echo "== stripe payment links on /pricing vs /pricing.json"
-tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT
+tmp="$(mktemp)"; tmpj="$(mktemp)"; trap 'rm -f "$tmp" "$tmpj"' EXIT
 curl -sS --max-time 20 https://mrliouword.com/pricing 2>/dev/null | grep -oE 'https://buy\.stripe\.com/[A-Za-z0-9]+' | sort -u > "$tmp"
-n_html=$(wc -l < "$tmp")
-n_json=$(curl -sS --max-time 20 https://mrliouword.com/pricing.json 2>/dev/null | grep -oE 'https://buy\.stripe\.com/[A-Za-z0-9]+' | sort -u | wc -l)
-while read -r l; do c=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "$l" 2>/dev/null) || c=ERR; printf "  %s %s\n" "$c" "$l"; [ "$c" = "200" ] || fail=1; done < "$tmp"
+curl -sS --max-time 20 https://mrliouword.com/pricing.json 2>/dev/null | grep -oE 'https://buy\.stripe\.com/[A-Za-z0-9]+' | sort -u > "$tmpj"
+n_html=$(wc -l < "$tmp"); n_json=$(wc -l < "$tmpj")
+if ! diff -q "$tmp" "$tmpj" >/dev/null; then echo "  SET MISMATCH between /pricing and /pricing.json:"; diff "$tmp" "$tmpj" | sed 's/^/    /'; fail=1; fi
+while read -r l; do c=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "$l" 2>/dev/null) || c=ERR; printf "  %s %s\n" "$c" "$l"; [ "$c" = "200" ] || fail=1; done < <(sort -u "$tmp" "$tmpj")
 printf "  html=%s json=%s\n" "$n_html" "$n_json"
-if [ "$n_html" != "$n_json" ] || [ "$n_html" != "8" ]; then fail=1; fi
+if [ "$n_html" != "8" ]; then fail=1; fi
 if [ "${1:-}" = "--external" ]; then
-  echo "== external urls from registry/MRL_LINK_INDEX.json"
-  python3 -I -c 'import json;[print(i["url"]) for i in json.load(open("registry/MRL_LINK_INDEX.json"))["external_urls"]["items"]]' | while read -r u; do
-    c=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 -A "MRL-link-check/1.0" "$u" 2>/dev/null) || c=ERR; printf "  %s %s\n" "$c" "$u"; done
+  echo "== external urls from registry/MRL_LINK_INDEX.json（class=ok 者須回 200，否則 FAIL）"
+  while read -r cls u; do
+    c=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 -A "MRL-link-check/1.0" "$u" 2>/dev/null) || c=ERR
+    printf "  %s %s %s\n" "$c" "$cls" "$u"
+    if [ "$cls" = "ok" ] && [ "$c" != "200" ]; then echo "    REGRESSION: was ok"; fail=1; fi
+  done < <(python3 -I -c 'import json;[print(i["class"],i["url"]) for i in json.load(open("registry/MRL_LINK_INDEX.json"))["external_urls"]["items"]]')
 fi
 if [ "$fail" = 0 ]; then echo "== result: PASS"; else echo "== result: FAIL"; fi
 exit "$fail"

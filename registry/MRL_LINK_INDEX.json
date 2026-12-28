@@ -19,13 +19,14 @@
   "redirect_policy": "redirect 欄只保留 scheme+host+path，查詢字串一律去除（Cloudflare Access 登入 URL 會帶短效 JWT，不得入庫）"
  },
  "internal_links": {
-  "total": 67,
+  "total": 68,
   "broken": 0,
   "scope": [
    "README.md",
    "docs/**/*.md",
    "registry/*.md"
-  ]
+  ],
+  "note": "行內程式碼與程式碼區塊內的範例不計為連結（tools/mrl_link_check.sh 先去除再比對）"
  },
  "dropbox_backup": {
   "provider_alias": "MRL_EXT_DROPBOX",
@@ -2863,7 +2864,8 @@
    "dropbox_spot_check": "12/12",
    "stripe_links": "8/8",
    "live_endpoints_200": 11,
-   "live_endpoints_redirect": 1
+   "live_endpoints_redirect": 1,
+   "internal_total": 68
   }
  ]
 }

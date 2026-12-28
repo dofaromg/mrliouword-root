@@ -13,7 +13,7 @@
   "internal_links": "README/docs/registry 內所有相對 Markdown 連結逐一解析為檔案路徑",
   "external_urls": "README/docs/registry/worker 原始碼/wrangler 內所有 http(s) URL 以 GET 探測（--max-time 15，UA MRL-link-check/1.0）",
   "dropbox_backup": "Dropbox download_link 取 content_hash，與 git show <sha>:<path> 之 sha256(sha256(bytes)) 比對",
-  "live_endpoints": "HTTP GET 回應碼",
+  "live_endpoints": "以登錄檔 live_endpoints 的 http 期望值逐一比對（mrliouhan.ai 期望 302）",
   "stripe_payment_links": "從 /pricing HTML 擷取 buy.stripe.com 連結逐一 GET，並與 /pricing.json 連結數比對",
   "replay": "tools/mrl_link_check.sh",
   "redirect_policy": "redirect 欄只保留 scheme+host+path，查詢字串一律去除（Cloudflare Access 登入 URL 會帶短效 JWT，不得入庫）"
@@ -2864,8 +2864,16 @@
    "dropbox_spot_check": "12/12",
    "stripe_links": "8/8",
    "live_endpoints_200": 11,
-   "live_endpoints_redirect": 1,
-   "internal_total": 68
+   "live_endpoints_redirect": 1
+  },
+  {
+   "run": "2026-12-28T02:00Z",
+   "main": "198ffb4",
+   "internal_total": 68,
+   "internal_broken": 0,
+   "stripe_links": "8/8",
+   "live_endpoints_matched": "12/12",
+   "note": "內部連結由 67 → 68：PR #30 自身在 README 新增一列索引；本筆為合併後重放（tools/mrl_link_check.sh）"
   }
  ]
 }
